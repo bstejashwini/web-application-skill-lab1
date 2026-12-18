@@ -1,0 +1,275 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Private academic profile, skills, and career preferences belonging to an authenticated student.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "university": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "degree": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "branch": {
+          "type": "string",
+          "enum": ["CSE", "IT", "AI_ML", "DATA_SCIENCE", "ECE", "EEE", "MECH", "CIVIL"],
+          "maxLength": 20
+        },
+        "year": {
+          "type": "number"
+        },
+        "cgpa": {
+          "type": "number"
+        },
+        "backlogs": {
+          "type": "number"
+        },
+        "skills": {
+          "type": "array",
+          "description": "Up to 40 normalized technical skill strings."
+        },
+        "preferredModes": {
+          "type": "array",
+          "description": "Preferred work modes (Remote, Hybrid, On-site)."
+        },
+        "targetRole": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "resumeUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "githubUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "fullName",
+        "email",
+        "university",
+        "degree",
+        "branch",
+        "year",
+        "cgpa",
+        "backlogs",
+        "skills",
+        "preferredModes",
+        "targetRole",
+        "resumeUrl",
+        "githubUrl",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Internship": {
+      "title": "Internship",
+      "description": "Tracked internship opportunity with academic cutoffs, required skills, and application deadline.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "company": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "location": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "workMode": {
+          "type": "string",
+          "enum": ["Remote", "Hybrid", "On-site"],
+          "maxLength": 20
+        },
+        "stipendMonthly": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR", "USD", "EUR"],
+          "maxLength": 8
+        },
+        "durationMonths": {
+          "type": "number"
+        },
+        "minCgpa": {
+          "type": "number"
+        },
+        "eligibleBranches": {
+          "type": "array"
+        },
+        "eligibleYears": {
+          "type": "array"
+        },
+        "maxBacklogs": {
+          "type": "number"
+        },
+        "requiredSkills": {
+          "type": "array"
+        },
+        "deadline": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "applyUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "company",
+        "role",
+        "location",
+        "workMode",
+        "stipendMonthly",
+        "currency",
+        "durationMonths",
+        "minCgpa",
+        "eligibleBranches",
+        "eligibleYears",
+        "maxBacklogs",
+        "requiredSkills",
+        "deadline",
+        "applyUrl",
+        "description",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ApplicationRecord": {
+      "title": "ApplicationRecord",
+      "description": "Student internship application lifecycle status, interview schedule, and notes.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "internshipId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "company": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Saved", "Applied", "Assessment", "Interview", "Offer", "Rejected"],
+          "maxLength": 20
+        },
+        "appliedDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "interviewDate": {
+          "type": "string",
+          "maxLength": 10
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "internshipId",
+        "company",
+        "role",
+        "status",
+        "appliedDate",
+        "interviewDate",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/{docId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Isolated private student profile document (docId = profile) strictly accessible only by the owning authenticated student."
+    },
+    "/users/{userId}/internships/{internshipId}": {
+      "schema": { "$ref": "#/entities/Internship" },
+      "description": "Internships tracked by the owning student."
+    },
+    "/users/{userId}/applications/{applicationId}": {
+      "schema": { "$ref": "#/entities/ApplicationRecord" },
+      "description": "Application records tracked by the owning student."
+    }
+  }
+}
